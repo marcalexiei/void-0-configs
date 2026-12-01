@@ -123,6 +123,25 @@ const vitestConfig: OxlintConfig = {
     // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-after-all-blocks.html
     'vitest/padding-around-after-all-blocks': 'error',
 
+    // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-after-each-blocks.html
+    'vitest/padding-around-after-each-blocks': 'error',
+
+    // reports what the other padding rules already report
+    // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-all.html
+    'vitest/padding-around-all': 'off',
+
+    // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-before-all-blocks.html
+    'vitest/padding-around-before-all-blocks': 'error',
+
+    // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-before-each-blocks.html
+    'vitest/padding-around-before-each-blocks': 'error',
+
+    // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-describe-blocks.html
+    'vitest/padding-around-describe-blocks': 'error',
+
+    // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-expect-groups.html
+    'vitest/padding-around-expect-groups': 'off',
+
     // https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-test-blocks.html
     'vitest/padding-around-test-blocks': 'error',
 

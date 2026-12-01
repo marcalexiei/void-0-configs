@@ -834,6 +834,25 @@ exports[`config > react 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/react/exhaustive-deps.html",
   },
   {
+    "code": "react-hooks(rules-of-hooks)",
+    "filename": "fixtures/react/hooks.tsx",
+    "help": "Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.",
+    "labels": [
+      {
+        "label": "This Hook call is not reachable on every render path.",
+        "span": {
+          "column": 16,
+          "length": 29,
+          "line": 19,
+          "offset": 338,
+        },
+      },
+    ],
+    "message": "React Hook "useMemo" is called conditionally. React Hooks must be called in the exact same order in every component render.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/react/rules-of-hooks.html",
+  },
+  {
     "code": "react-hooks(exhaustive-deps)",
     "filename": "fixtures/react/hooks.tsx",
     "help": "Either include it or remove the dependency array.",
@@ -859,25 +878,6 @@ exports[`config > react 1`] = `
     "message": "React Hook useMemo has a missing dependency: 'boh'",
     "severity": "error",
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/react/exhaustive-deps.html",
-  },
-  {
-    "code": "react-hooks(rules-of-hooks)",
-    "filename": "fixtures/react/hooks.tsx",
-    "help": "Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.",
-    "labels": [
-      {
-        "label": "This Hook call is not reachable on every render path.",
-        "span": {
-          "column": 16,
-          "length": 29,
-          "line": 19,
-          "offset": 338,
-        },
-      },
-    ],
-    "message": "React Hook "useMemo" is called conditionally. React Hooks must be called in the exact same order in every component render.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/react/rules-of-hooks.html",
   },
   {
     "code": "unicorn(import-style)",

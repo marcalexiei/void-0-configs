@@ -1,5 +1,6 @@
 import { defineConfig } from 'oxlint';
 
+// the source, not the build, so linting works before anything is built
 import { baseConfig, disableMaxStatementsConfig } from './packages/oxlint-config/src/base.ts';
 import { nodeConfig } from './packages/oxlint-config/src/node.ts';
 import { typescriptConfig } from './packages/oxlint-config/src/typescript.ts';

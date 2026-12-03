@@ -114,8 +114,9 @@ export default defineConfig({
 
 ### DOM
 
-`domConfig` adds `unicorn/prefer-modern-dom-apis`, which only makes sense for code running in
-a browser.
+`domConfig` adds the `unicorn` rules that only make sense for code running in a browser, such
+as `prefer-dom-node-append`, `prefer-query-selector` and `require-post-message-target-origin`.
+`baseConfig` leaves them out, so add `domConfig` wherever the code uses the DOM.
 
 ```ts
 import { baseConfig } from '@marcalexiei/oxlint-config/base';
@@ -159,7 +160,11 @@ export default defineConfig({
   overrides: [
     {
       files: ['src/**'],
-      rules: { 'node/no-top-level-await': 'error' },
+      rules: {
+        'node/no-top-level-await': 'error',
+        // otherwise it reports the async IIFE that replaces top-level await
+        'unicorn/prefer-top-level-await': 'off',
+      },
     },
   ],
 });
@@ -187,7 +192,7 @@ export default defineConfig({
   },
   overrides: [
     {
-      files: ['**/*.{spec,test}.ts'],
+      files: ['**/*.{spec,test}.{ts,tsx}'],
       ...vitestConfig,
     },
   ],
@@ -223,12 +228,12 @@ export default defineConfig({
 Some rules report nothing until they are given options, so the configs do not set them.
 Add the ones you need to your own `rules`:
 
-| Config       | Rules                                                                       |
-| :----------- | :-------------------------------------------------------------------------- |
-| `base`       | `id-denylist`, `id-match`, `no-restricted-globals`, `no-restricted-imports` |
-| `typescript` | `typescript/no-restricted-types`                                            |
-| `react`      | `react/forbid-dom-props`, `react/forbid-elements`                           |
-| `vitest`     | `vitest/no-restricted-matchers`, `vitest/no-restricted-vi-methods`          |
+| Config       | Rules                                                                                            |
+| :----------- | :----------------------------------------------------------------------------------------------- |
+| `base`       | `id-denylist`, `id-match`, `no-restricted-globals`, `no-restricted-imports`, `import/extensions` |
+| `typescript` | `typescript/no-restricted-types`                                                                 |
+| `react`      | `react/forbid-dom-props`, `react/forbid-elements`                                                |
+| `vitest`     | `vitest/no-restricted-matchers`, `vitest/no-restricted-vi-methods`                               |
 
 ### Unused disable directives
 
@@ -248,12 +253,14 @@ export default defineConfig({
 ## CI
 
 Consider creating a `lint:ci` script so you can rely on `format` option with `github` value to generate better annotations for warning and errors.
+`--deny-warnings` makes warnings fail the run: `vitest/no-focused-tests` is a warning so that
+`it.only` still works while developing, but it should not pass CI.
 
 ```json
 {
   "scripts": {
     "lint": "oxlint",
-    "lint:ci": "oxlint --format=github"
+    "lint:ci": "oxlint --deny-warnings --format=github"
   }
 }
 ```

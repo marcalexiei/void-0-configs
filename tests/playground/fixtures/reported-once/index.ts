@@ -11,4 +11,24 @@ function probe(flag: boolean, other: boolean, list: Array<string>, text: string)
   return [nested, isArray, sliced, starts, timer, readFile, writeFile];
 }
 
-export { probe };
+function twins(list: Array<string>, items: Array<number>): Array<unknown> {
+  return [
+    list.indexOf('a') !== -1,
+    items.filter((item) => item > 1)[0],
+    Math.pow(2, items.length),
+    globalThis.isNaN(items.length),
+  ];
+}
+
+class Holder {
+  static size = 1;
+}
+
+const holder = {
+  read(): unknown {
+    const self = this;
+    return self;
+  },
+};
+
+export { holder, Holder, probe, twins };

@@ -22,7 +22,7 @@ const baseSortImports: SortImportsConfig = {
 };
 
 // Trailing commas are valid JSONC but break consumers parsing these files as plain JSON.
-const baseOverrides: OxfmtOverrideConfig[] = [
+const baseOverrides: Array<OxfmtOverrideConfig> = [
   {
     files: ['**/*.jsonc'],
     options: { trailingComma: 'none' },

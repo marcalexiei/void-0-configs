@@ -37,8 +37,8 @@ const vitestConfig: OxlintConfig = {
     'vitest/consistent-test-filename': [
       'error',
       {
-        pattern: '.*\\.spec\\.[tj]sx?$',
-        allTestPattern: '.*\\.(test|spec)\\.[tj]sx?$',
+        pattern: String.raw`.*\.spec\.[tj]sx?$`,
+        allTestPattern: String.raw`.*\.(test|spec)\.[tj]sx?$`,
       },
     ],
 
@@ -241,8 +241,9 @@ const vitestConfig: OxlintConfig = {
     // https://oxc.rs/docs/guide/usage/linter/rules/vitest/prefer-to-have-length.html
     'vitest/prefer-to-have-length': 'error',
 
+    // suggests the `.todo` that vitest/warn-todo rejects
     // https://oxc.rs/docs/guide/usage/linter/rules/vitest/prefer-todo.html
-    'vitest/prefer-todo': 'error',
+    'vitest/prefer-todo': 'off',
 
     // https://oxc.rs/docs/guide/usage/linter/rules/vitest/require-awaited-expect-poll.html
     'vitest/require-awaited-expect-poll': 'error',

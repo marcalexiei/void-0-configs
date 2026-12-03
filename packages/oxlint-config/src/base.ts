@@ -132,7 +132,6 @@ const baseConfig: OxlintConfig = {
         newIsCap: true,
         newIsCapExceptions: [],
         capIsNew: false,
-        capIsNewExceptions: ['Immutable.Map', 'Immutable.Set', 'Immutable.List'],
         properties: true,
       },
     ],
@@ -379,15 +378,8 @@ const baseConfig: OxlintConfig = {
     'no-restricted-properties': [
       'error',
       { object: 'arguments', property: 'callee', message: 'arguments.callee is deprecated' },
-      { object: 'global', property: 'isFinite', message: 'Please use Number.isFinite instead' },
-      { object: 'self', property: 'isFinite', message: 'Please use Number.isFinite instead' },
-      { object: 'window', property: 'isFinite', message: 'Please use Number.isFinite instead' },
-      { object: 'global', property: 'isNaN', message: 'Please use Number.isNaN instead' },
-      { object: 'self', property: 'isNaN', message: 'Please use Number.isNaN instead' },
-      { object: 'window', property: 'isNaN', message: 'Please use Number.isNaN instead' },
       { property: '__defineGetter__', message: 'Please use Object.defineProperty instead.' },
       { property: '__defineSetter__', message: 'Please use Object.defineProperty instead.' },
-      { object: 'Math', property: 'pow', message: 'Use the exponentiation operator (**) instead.' },
     ],
 
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-return-assign.html
@@ -753,9 +745,6 @@ const baseConfig: OxlintConfig = {
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-console-spaces.html
     'unicorn/no-console-spaces': 'error',
 
-    // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-document-cookie.html
-    'unicorn/no-document-cookie': 'error',
-
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-empty-file.html
     'unicorn/no-empty-file': 'error',
 
@@ -884,9 +873,6 @@ const baseConfig: OxlintConfig = {
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/numeric-separators-style.html
     'unicorn/numeric-separators-style': 'error',
 
-    // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-add-event-listener.html
-    'unicorn/prefer-add-event-listener': 'error',
-
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-array-find.html
     'unicorn/prefer-array-find': 'error',
 
@@ -914,9 +900,6 @@ const baseConfig: OxlintConfig = {
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-class-fields.html
     'unicorn/prefer-class-fields': 'error',
 
-    // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-classlist-toggle.html
-    'unicorn/prefer-classlist-toggle': 'error',
-
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-code-point.html
     'unicorn/prefer-code-point': 'error',
 
@@ -925,18 +908,6 @@ const baseConfig: OxlintConfig = {
 
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-default-parameters.html
     'unicorn/prefer-default-parameters': 'error',
-
-    // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-dom-node-append.html
-    'unicorn/prefer-dom-node-append': 'error',
-
-    // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-dom-node-dataset.html
-    'unicorn/prefer-dom-node-dataset': 'error',
-
-    // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-dom-node-remove.html
-    'unicorn/prefer-dom-node-remove': 'error',
-
-    // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-dom-node-text-content.html
-    'unicorn/prefer-dom-node-text-content': 'error',
 
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-event-target.html
     'unicorn/prefer-event-target': 'error',
@@ -952,9 +923,6 @@ const baseConfig: OxlintConfig = {
 
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-includes.html
     'unicorn/prefer-includes': 'error',
-
-    // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-keyboard-event-key.html
-    'unicorn/prefer-keyboard-event-key': 'error',
 
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-logical-operator-over-ternary.html
     'unicorn/prefer-logical-operator-over-ternary': 'error',
@@ -994,9 +962,6 @@ const baseConfig: OxlintConfig = {
 
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-prototype-methods.html
     'unicorn/prefer-prototype-methods': 'error',
-
-    // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-query-selector.html
-    'unicorn/prefer-query-selector': 'error',
 
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-reflect-apply.html
     'unicorn/prefer-reflect-apply': 'error',
@@ -1061,9 +1026,6 @@ const baseConfig: OxlintConfig = {
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/require-number-to-fixed-digits-argument.html
     'unicorn/require-number-to-fixed-digits-argument': 'error',
 
-    // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/require-post-message-target-origin.html
-    'unicorn/require-post-message-target-origin': 'error',
-
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/switch-case-braces.html
     'unicorn/switch-case-braces': ['error', 'avoid'],
 
@@ -1092,9 +1054,6 @@ const baseConfig: OxlintConfig = {
 
     // https://oxc.rs/docs/guide/usage/linter/rules/import/exports-last.html
     'import/exports-last': 'error',
-
-    // https://oxc.rs/docs/guide/usage/linter/rules/import/extensions.html
-    'import/extensions': 'error',
 
     // https://oxc.rs/docs/guide/usage/linter/rules/import/first.html
     'import/first': 'error',
@@ -1338,7 +1297,7 @@ const baseConfig: OxlintConfig = {
     // https://oxc.rs/docs/guide/usage/linter/rules/promise/valid-params.html
     'promise/valid-params': 'error',
   },
-} as const satisfies OxlintConfig;
+};
 
 /**
  * Config to disable eslint max rules

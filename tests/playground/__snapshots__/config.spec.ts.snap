@@ -3,60 +3,6 @@
 exports[`config > async-await 1`] = `
 [
   {
-    "code": "typescript(explicit-function-return-type)",
-    "filename": "fixtures/async-await/await-thenable.ts",
-    "help": "Require explicit return types on functions and class methods.",
-    "labels": [
-      {
-        "span": {
-          "column": 11,
-          "length": 2,
-          "line": 2,
-          "offset": 20,
-        },
-      },
-    ],
-    "message": "Missing return type on function.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-function-return-type.html",
-  },
-  {
-    "code": "unicorn(no-thenable)",
-    "filename": "fixtures/async-await/await-thenable.ts",
-    "help": "If an object is defined as 'thenable', once it's accidentally used in an await expression, it may cause problems",
-    "labels": [
-      {
-        "span": {
-          "column": 9,
-          "length": 4,
-          "line": 6,
-          "offset": 78,
-        },
-      },
-    ],
-    "message": "Do not add \`then\` to an object.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-thenable.html",
-  },
-  {
-    "code": "typescript(explicit-function-return-type)",
-    "filename": "fixtures/async-await/await-thenable.ts",
-    "help": "Require explicit return types on functions and class methods.",
-    "labels": [
-      {
-        "span": {
-          "column": 9,
-          "length": 4,
-          "line": 6,
-          "offset": 78,
-        },
-      },
-    ],
-    "message": "Missing return type on function.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-function-return-type.html",
-  },
-  {
     "code": "typescript(await-thenable)",
     "filename": "fixtures/async-await/await-thenable.ts",
     "help": "Remove \`await\` if the value is synchronous, or change the expression to return a Promise or Thenable before awaiting it.",
@@ -111,6 +57,24 @@ exports[`config > async-await 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/await-thenable.html",
   },
   {
+    "code": "typescript(explicit-function-return-type)",
+    "filename": "fixtures/async-await/await-thenable.ts",
+    "help": "Require explicit return types on functions and class methods.",
+    "labels": [
+      {
+        "span": {
+          "column": 11,
+          "length": 2,
+          "line": 2,
+          "offset": 20,
+        },
+      },
+    ],
+    "message": "Missing return type on function.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-function-return-type.html",
+  },
+  {
     "code": "typescript(await-thenable)",
     "filename": "fixtures/async-await/await-thenable.ts",
     "help": "Remove \`await\` if the value is synchronous, or change the expression to return a Promise or Thenable before awaiting it.",
@@ -163,6 +127,42 @@ exports[`config > async-await 1`] = `
     "message": "Unexpected \`await\` of a non-Promise (non-"Thenable") value.",
     "severity": "error",
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/await-thenable.html",
+  },
+  {
+    "code": "typescript(explicit-function-return-type)",
+    "filename": "fixtures/async-await/await-thenable.ts",
+    "help": "Require explicit return types on functions and class methods.",
+    "labels": [
+      {
+        "span": {
+          "column": 9,
+          "length": 4,
+          "line": 6,
+          "offset": 78,
+        },
+      },
+    ],
+    "message": "Missing return type on function.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-function-return-type.html",
+  },
+  {
+    "code": "unicorn(no-thenable)",
+    "filename": "fixtures/async-await/await-thenable.ts",
+    "help": "If an object is defined as 'thenable', once it's accidentally used in an await expression, it may cause problems",
+    "labels": [
+      {
+        "span": {
+          "column": 9,
+          "length": 4,
+          "line": 6,
+          "offset": 78,
+        },
+      },
+    ],
+    "message": "Do not add \`then\` to an object.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-thenable.html",
   },
   {
     "code": "typescript(await-thenable)",
@@ -247,6 +247,230 @@ exports[`config > base 1`] = `
     "message": "Unexpected function expression.",
     "severity": "error",
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/prefer-arrow-callback.html",
+  },
+]
+`;
+
+exports[`config > dom 1`] = `
+[
+  {
+    "code": "unicorn(prefer-dom-node-append)",
+    "filename": "fixtures/dom/index.ts",
+    "help": "Replace \`Node#appendChild()\` with \`Node#append()\`.",
+    "labels": [
+      {
+        "span": {
+          "column": 10,
+          "length": 11,
+          "line": 2,
+          "offset": 99,
+        },
+      },
+    ],
+    "message": "Prefer \`Node#append()\` over \`Node#appendChild()\` for DOM nodes.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-dom-node-append.html",
+  },
+  {
+    "code": "unicorn(prefer-dom-node-dataset)",
+    "filename": "fixtures/dom/index.ts",
+    "help": "Replace \`child.setAttribute('data-id', '1')\` with \`child.dataset.id = '1'\`.",
+    "labels": [
+      {
+        "span": {
+          "column": 9,
+          "length": 12,
+          "line": 3,
+          "offset": 127,
+        },
+      },
+    ],
+    "message": "Prefer using \`dataset\` over \`setAttribute\`.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-dom-node-dataset.html",
+  },
+  {
+    "code": "unicorn(prefer-dom-node-remove)",
+    "filename": "fixtures/dom/index.ts",
+    "help": "Replace \`parentNode.removeChild(childNode)\` with \`childNode.remove()\`.",
+    "labels": [
+      {
+        "span": {
+          "column": 21,
+          "length": 11,
+          "line": 4,
+          "offset": 177,
+        },
+      },
+    ],
+    "message": "Prefer \`childNode.remove()\` over \`parentNode.removeChild(childNode)\`.",
+    "note": "https://developer.mozilla.org/en-US/docs/Web/API/Element/remove",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-dom-node-remove.html",
+  },
+  {
+    "code": "unicorn(prefer-dom-node-text-content)",
+    "filename": "fixtures/dom/index.ts",
+    "help": "Replace \`.innerText\` with \`.textContent\`.",
+    "labels": [
+      {
+        "span": {
+          "column": 10,
+          "length": 9,
+          "line": 5,
+          "offset": 206,
+        },
+      },
+    ],
+    "message": "Prefer \`.textContent\` over \`.innerText\`.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-dom-node-text-content.html",
+  },
+  {
+    "code": "unicorn(prefer-modern-dom-apis)",
+    "filename": "fixtures/dom/index.ts",
+    "help": "Replace \`parent.replaceChild(child, input)\` with \`input.replaceWith(child)\`.",
+    "labels": [
+      {
+        "span": {
+          "column": 10,
+          "length": 12,
+          "line": 6,
+          "offset": 235,
+        },
+      },
+    ],
+    "message": "Prefer using \`replaceWith\` over \`replaceChild\`.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-modern-dom-apis.html",
+  },
+  {
+    "code": "unicorn(prefer-add-event-listener)",
+    "filename": "fixtures/dom/index.ts",
+    "help": "\`addEventListener()\` can register multiple handlers and accepts options such as \`{ once: true }\`; assigning to \`on<event>\` replaces any previously registered handler.",
+    "labels": [
+      {
+        "span": {
+          "column": 9,
+          "length": 8,
+          "line": 7,
+          "offset": 271,
+        },
+      },
+    ],
+    "message": "Prefer \`addEventListener()\` over their \`on\`-function counterparts.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-add-event-listener.html",
+  },
+  {
+    "code": "unicorn(no-document-cookie)",
+    "filename": "fixtures/dom/index.ts",
+    "help": "Use the Cookie Store API or a cookie library instead.",
+    "labels": [
+      {
+        "span": {
+          "column": 5,
+          "length": 15,
+          "line": 8,
+          "offset": 300,
+        },
+      },
+    ],
+    "message": "Do not use \`document.cookie\` directly.",
+    "note": "https://developer.mozilla.org/en-US/docs/Web/API/Cookie_Store_API",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-document-cookie.html",
+  },
+  {
+    "code": "unicorn(prefer-query-selector)",
+    "filename": "fixtures/dom/index.ts",
+    "help": "It's better to use the same method to query DOM elements. This helps keep consistency and it lends itself to future improvements (e.g. more specific selectors).",
+    "labels": [
+      {
+        "span": {
+          "column": 23,
+          "length": 14,
+          "line": 10,
+          "offset": 355,
+        },
+      },
+    ],
+    "message": "Prefer \`.querySelector()\` over \`.getElementById()\`.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-query-selector.html",
+  },
+  {
+    "code": "typescript(no-deprecated)",
+    "filename": "fixtures/dom/index.ts",
+    "labels": [
+      {
+        "span": {
+          "column": 36,
+          "length": 5,
+          "line": 16,
+          "offset": 586,
+        },
+      },
+    ],
+    "message": "\`which\` is deprecated. [MDN Reference](https://developer.mozilla.org/docs/Web/API/UIEvent/which)",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-deprecated.html",
+  },
+  {
+    "code": "unicorn(prefer-keyboard-event-key)",
+    "filename": "fixtures/dom/index.ts",
+    "help": "The \`which\` property is deprecated.",
+    "labels": [
+      {
+        "span": {
+          "column": 36,
+          "length": 5,
+          "line": 16,
+          "offset": 586,
+        },
+      },
+    ],
+    "message": "Use \`.key\` instead of \`.which\`",
+    "note": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-keyboard-event-key.html",
+  },
+  {
+    "code": "unicorn(require-post-message-target-origin)",
+    "filename": "fixtures/dom/index.ts",
+    "help": "Insert \`, globalThis.location.origin\`",
+    "labels": [
+      {
+        "span": {
+          "column": 41,
+          "length": 0,
+          "line": 16,
+          "offset": 591,
+        },
+      },
+    ],
+    "message": "Missing the \`targetOrigin\` argument.",
+    "note": "https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/require-post-message-target-origin.html",
+  },
+  {
+    "code": "unicorn(prefer-classlist-toggle)",
+    "filename": "fixtures/dom/index.ts",
+    "help": "Use \`classList.toggle()\` instead",
+    "labels": [
+      {
+        "span": {
+          "column": 3,
+          "length": 101,
+          "line": 19,
+          "offset": 608,
+        },
+      },
+    ],
+    "message": "Prefer \`classList.toggle()\` over \`classList.add()\` and \`classList.remove()\`",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-classlist-toggle.html",
   },
 ]
 `;
@@ -346,24 +570,6 @@ exports[`config > import-type 1`] = `
 
 exports[`config > node 1`] = `
 [
-  {
-    "code": "node(exports-style)",
-    "filename": "fixtures/node/legacy.cjs",
-    "help": "Use \`module.exports\` instead.",
-    "labels": [
-      {
-        "span": {
-          "column": 1,
-          "length": 7,
-          "line": 23,
-          "offset": 395,
-        },
-      },
-    ],
-    "message": "Unexpected access to \`exports\`.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/node/exports-style.html",
-  },
   {
     "code": "node(no-mixed-requires)",
     "filename": "fixtures/node/legacy.cjs",
@@ -470,6 +676,24 @@ exports[`config > node 1`] = `
     "message": "Expected error to be handled.",
     "severity": "error",
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/node/handle-callback-err.html",
+  },
+  {
+    "code": "node(exports-style)",
+    "filename": "fixtures/node/legacy.cjs",
+    "help": "Use \`module.exports\` instead.",
+    "labels": [
+      {
+        "span": {
+          "column": 1,
+          "length": 7,
+          "line": 23,
+          "offset": 395,
+        },
+      },
+    ],
+    "message": "Unexpected access to \`exports\`.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/node/exports-style.html",
   },
   {
     "code": "node(no-exports-assign)",
@@ -593,22 +817,21 @@ exports[`config > oxc 1`] = `
 exports[`config > promise 1`] = `
 [
   {
-    "code": "promise(prefer-await-to-then)",
+    "code": "typescript(promise-function-async)",
     "filename": "fixtures/promise/index.ts",
-    "help": "Use \`await\` with \`try\`/\`catch\` instead of promise chaining for more readable and maintainable async code.",
     "labels": [
       {
         "span": {
-          "column": 8,
-          "length": 4,
-          "line": 8,
-          "offset": 206,
+          "column": 1,
+          "length": 226,
+          "line": 1,
+          "offset": 0,
         },
       },
     ],
-    "message": "Prefer await to then()/catch()/finally()",
+    "message": "Functions that return promises must be async.",
     "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/prefer-await-to-then.html",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/promise-function-async.html",
   },
   {
     "code": "promise(prefer-await-to-then)",
@@ -646,38 +869,39 @@ exports[`config > promise 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/always-return.html",
   },
   {
-    "code": "promise(no-multiple-resolved)",
+    "code": "promise(prefer-await-to-then)",
     "filename": "fixtures/promise/index.ts",
+    "help": "Use \`await\` with \`try\`/\`catch\` instead of promise chaining for more readable and maintainable async code.",
     "labels": [
       {
         "span": {
-          "column": 5,
-          "length": 22,
-          "line": 20,
-          "offset": 462,
+          "column": 8,
+          "length": 4,
+          "line": 8,
+          "offset": 206,
         },
       },
     ],
-    "message": "Promise should not be resolved multiple times. Promise is already resolved on line 19.",
+    "message": "Prefer await to then()/catch()/finally()",
     "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/no-multiple-resolved.html",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/prefer-await-to-then.html",
   },
   {
-    "code": "promise(no-multiple-resolved)",
+    "code": "typescript(promise-function-async)",
     "filename": "fixtures/promise/index.ts",
     "labels": [
       {
         "span": {
-          "column": 5,
-          "length": 11,
-          "line": 19,
-          "offset": 445,
+          "column": 1,
+          "length": 265,
+          "line": 12,
+          "offset": 228,
         },
       },
     ],
-    "message": "Promise should not be resolved multiple times. Promise is potentially resolved on line 16.",
+    "message": "Functions that return promises must be async.",
     "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/no-multiple-resolved.html",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/promise-function-async.html",
   },
   {
     "code": "promise(param-names)",
@@ -714,38 +938,38 @@ exports[`config > promise 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/param-names.html",
   },
   {
-    "code": "typescript(promise-function-async)",
+    "code": "promise(no-multiple-resolved)",
     "filename": "fixtures/promise/index.ts",
     "labels": [
       {
         "span": {
-          "column": 1,
-          "length": 226,
-          "line": 1,
-          "offset": 0,
+          "column": 5,
+          "length": 11,
+          "line": 19,
+          "offset": 445,
         },
       },
     ],
-    "message": "Functions that return promises must be async.",
+    "message": "Promise should not be resolved multiple times. Promise is potentially resolved on line 16.",
     "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/promise-function-async.html",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/no-multiple-resolved.html",
   },
   {
-    "code": "typescript(promise-function-async)",
+    "code": "promise(no-multiple-resolved)",
     "filename": "fixtures/promise/index.ts",
     "labels": [
       {
         "span": {
-          "column": 1,
-          "length": 265,
-          "line": 12,
-          "offset": 228,
+          "column": 5,
+          "length": 22,
+          "line": 20,
+          "offset": 462,
         },
       },
     ],
-    "message": "Functions that return promises must be async.",
+    "message": "Promise should not be resolved multiple times. Promise is already resolved on line 19.",
     "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/promise-function-async.html",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/no-multiple-resolved.html",
   },
 ]
 `;
@@ -1099,24 +1323,6 @@ exports[`config > reported-once 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/import/no-duplicates.html",
   },
   {
-    "code": "eslint(no-undef)",
-    "filename": "fixtures/reported-once/index.ts",
-    "help": "Either define 'setTimeout' or remove the reference to it. If 'setTimeout' is a global variable, add it to the 'globals' configuration.",
-    "labels": [
-      {
-        "span": {
-          "column": 17,
-          "length": 10,
-          "line": 9,
-          "offset": 354,
-        },
-      },
-    ],
-    "message": "'setTimeout' is not defined.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-undef.html",
-  },
-  {
     "code": "eslint(max-params)",
     "filename": "fixtures/reported-once/index.ts",
     "help": "This rule enforces a maximum number of parameters allowed in function definitions.",
@@ -1206,6 +1412,24 @@ exports[`config > reported-once 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-string-starts-ends-with.html",
   },
   {
+    "code": "eslint(no-undef)",
+    "filename": "fixtures/reported-once/index.ts",
+    "help": "Either define 'setTimeout' or remove the reference to it. If 'setTimeout' is a global variable, add it to the 'globals' configuration.",
+    "labels": [
+      {
+        "span": {
+          "column": 17,
+          "length": 10,
+          "line": 9,
+          "offset": 354,
+        },
+      },
+    ],
+    "message": "'setTimeout' is not defined.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-undef.html",
+  },
+  {
     "code": "typescript(no-implied-eval)",
     "filename": "fixtures/reported-once/index.ts",
     "help": "Consider passing a function.",
@@ -1223,29 +1447,117 @@ exports[`config > reported-once 1`] = `
     "severity": "error",
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-implied-eval.html",
   },
+  {
+    "code": "typescript(prefer-includes)",
+    "filename": "fixtures/reported-once/index.ts",
+    "labels": [
+      {
+        "span": {
+          "column": 5,
+          "length": 24,
+          "line": 16,
+          "offset": 548,
+        },
+      },
+    ],
+    "message": "Use 'includes()' method instead.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-includes.html",
+  },
+  {
+    "code": "typescript(prefer-find)",
+    "filename": "fixtures/reported-once/index.ts",
+    "labels": [
+      {
+        "span": {
+          "column": 5,
+          "length": 35,
+          "line": 17,
+          "offset": 578,
+        },
+      },
+    ],
+    "message": "Prefer .find(...) instead of .filter(...)[0].",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-find.html",
+  },
+  {
+    "code": "eslint(prefer-exponentiation-operator)",
+    "filename": "fixtures/reported-once/index.ts",
+    "help": "Replace \`Math.pow(a, b)\` with \`a ** b\`.",
+    "labels": [
+      {
+        "span": {
+          "column": 5,
+          "length": 25,
+          "line": 18,
+          "offset": 619,
+        },
+      },
+    ],
+    "message": "Prefer \`**\` over \`Math.pow\`.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/prefer-exponentiation-operator.html",
+  },
+  {
+    "code": "unicorn(prefer-number-properties)",
+    "filename": "fixtures/reported-once/index.ts",
+    "help": "Replace it with \`Number.isNaN\`",
+    "labels": [
+      {
+        "span": {
+          "column": 5,
+          "length": 16,
+          "line": 19,
+          "offset": 650,
+        },
+      },
+    ],
+    "message": "Use \`Number.isNaN\` instead of the global \`isNaN\`",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-number-properties.html",
+  },
+  {
+    "code": "typescript(no-extraneous-class)",
+    "filename": "fixtures/reported-once/index.ts",
+    "help": "Try using standalone functions instead of static methods",
+    "labels": [
+      {
+        "span": {
+          "column": 7,
+          "length": 6,
+          "line": 23,
+          "offset": 696,
+        },
+      },
+    ],
+    "message": "Unexpected class with only static properties.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-extraneous-class.html",
+  },
+  {
+    "code": "typescript(no-this-alias)",
+    "filename": "fixtures/reported-once/index.ts",
+    "help": "Assigning a variable to this instead of properly using arrow lambdas may be a symptom of pre-ES2015 practices or not managing scope well.",
+    "labels": [
+      {
+        "span": {
+          "column": 11,
+          "length": 4,
+          "line": 29,
+          "offset": 774,
+        },
+      },
+    ],
+    "message": "Unexpected aliasing of 'this' to local variable.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-this-alias.html",
+  },
 ]
 `;
 
 exports[`config > type-aware 1`] = `
 [
-  {
-    "code": "promise(prefer-await-to-then)",
-    "filename": "fixtures/type-aware/counterparts.ts",
-    "help": "Use \`await\` with \`try\`/\`catch\` instead of promise chaining for more readable and maintainable async code.",
-    "labels": [
-      {
-        "span": {
-          "column": 10,
-          "length": 4,
-          "line": 25,
-          "offset": 624,
-        },
-      },
-    ],
-    "message": "Prefer await to then()/catch()/finally()",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/prefer-await-to-then.html",
-  },
   {
     "code": "typescript(no-generated-empty-object-type)",
     "filename": "fixtures/type-aware/counterparts.ts",
@@ -1359,6 +1671,24 @@ exports[`config > type-aware 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-floating-promises.html",
   },
   {
+    "code": "promise(prefer-await-to-then)",
+    "filename": "fixtures/type-aware/counterparts.ts",
+    "help": "Use \`await\` with \`try\`/\`catch\` instead of promise chaining for more readable and maintainable async code.",
+    "labels": [
+      {
+        "span": {
+          "column": 10,
+          "length": 4,
+          "line": 25,
+          "offset": 624,
+        },
+      },
+    ],
+    "message": "Prefer await to then()/catch()/finally()",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/prefer-await-to-then.html",
+  },
+  {
     "code": "typescript(no-misused-promises)",
     "filename": "fixtures/type-aware/no-misused-promises.ts",
     "labels": [
@@ -1402,24 +1732,6 @@ exports[`config > type-aware 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/id-length.html",
   },
   {
-    "code": "typescript(no-explicit-any)",
-    "filename": "fixtures/type-aware/no-unnecessary-type-parameters.ts",
-    "help": "Use \`unknown\` instead, this will force you to explicitly, and safely, assert the type is correct.",
-    "labels": [
-      {
-        "span": {
-          "column": 19,
-          "length": 3,
-          "line": 2,
-          "offset": 67,
-        },
-      },
-    ],
-    "message": "Unexpected \`any\`. Specify a different type.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-explicit-any.html",
-  },
-  {
     "code": "typescript(no-unnecessary-type-parameters)",
     "filename": "fixtures/type-aware/no-unnecessary-type-parameters.ts",
     "labels": [
@@ -1445,6 +1757,24 @@ exports[`config > type-aware 1`] = `
     "severity": "error",
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-type-parameters.html",
   },
+  {
+    "code": "typescript(no-explicit-any)",
+    "filename": "fixtures/type-aware/no-unnecessary-type-parameters.ts",
+    "help": "Use \`unknown\` instead, this will force you to explicitly, and safely, assert the type is correct.",
+    "labels": [
+      {
+        "span": {
+          "column": 19,
+          "length": 3,
+          "line": 2,
+          "offset": 67,
+        },
+      },
+    ],
+    "message": "Unexpected \`any\`. Specify a different type.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-explicit-any.html",
+  },
 ]
 `;
 
@@ -1469,90 +1799,6 @@ exports[`config > typescript 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/import/unambiguous.html",
   },
   {
-    "code": "eslint(no-shadow)",
-    "filename": "fixtures/typescript/example.ts",
-    "help": "Consider renaming 'a' to avoid shadowing the variable from the outer scope.",
-    "labels": [
-      {
-        "label": "'a' is declared here",
-        "span": {
-          "column": 12,
-          "length": 1,
-          "line": 4,
-          "offset": 57,
-        },
-      },
-      {
-        "label": "shadowed declaration is here",
-        "span": {
-          "column": 7,
-          "length": 1,
-          "line": 1,
-          "offset": 6,
-        },
-      },
-    ],
-    "message": "'a' is already declared in the upper scope.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-shadow.html",
-  },
-  {
-    "code": "eslint(no-unused-vars)",
-    "filename": "fixtures/typescript/example.ts",
-    "help": "Consider removing this declaration.",
-    "labels": [
-      {
-        "label": "'a' is declared here",
-        "span": {
-          "column": 7,
-          "length": 1,
-          "line": 1,
-          "offset": 6,
-        },
-      },
-    ],
-    "message": "Variable 'a' is declared but never used. Unused variables should start with a '_'.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-unused-vars.html",
-  },
-  {
-    "code": "eslint(no-unused-vars)",
-    "filename": "fixtures/typescript/example.ts",
-    "help": "Consider removing this declaration.",
-    "labels": [
-      {
-        "label": "'a' is declared here",
-        "span": {
-          "column": 12,
-          "length": 1,
-          "line": 4,
-          "offset": 57,
-        },
-      },
-    ],
-    "message": "Variable 'a' is declared but never used. Unused variables should start with a '_'.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-unused-vars.html",
-  },
-  {
-    "code": "typescript(ban-ts-comment)",
-    "filename": "fixtures/typescript/example.ts",
-    "help": "Replace "@ts-ignore" with "@ts-expect-error".",
-    "labels": [
-      {
-        "span": {
-          "column": 5,
-          "length": 35,
-          "line": 9,
-          "offset": 111,
-        },
-      },
-    ],
-    "message": "Use "@ts-expect-error" instead of @ts-ignore, as "@ts-ignore" will do nothing if the following line is error-free.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/ban-ts-comment.html",
-  },
-  {
     "code": "eslint(id-length)",
     "filename": "fixtures/typescript/example.ts",
     "labels": [
@@ -1568,6 +1814,25 @@ exports[`config > typescript 1`] = `
     "message": "Identifier name is too short (< 2).",
     "severity": "error",
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/id-length.html",
+  },
+  {
+    "code": "eslint(no-unused-vars)",
+    "filename": "fixtures/typescript/example.ts",
+    "help": "Consider removing this declaration.",
+    "labels": [
+      {
+        "label": "'a' is declared here",
+        "span": {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "offset": 6,
+        },
+      },
+    ],
+    "message": "Variable 'a' is declared but never used. Unused variables should start with a '_'.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-unused-vars.html",
   },
   {
     "code": "typescript(array-type)",
@@ -1624,6 +1889,24 @@ exports[`config > typescript 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/guard-for-in.html",
   },
   {
+    "code": "typescript(no-for-in-array)",
+    "filename": "fixtures/typescript/example.ts",
+    "help": "Use a more robust iteration method such as for-of or array.forEach instead.",
+    "labels": [
+      {
+        "span": {
+          "column": 1,
+          "length": 19,
+          "line": 4,
+          "offset": 46,
+        },
+      },
+    ],
+    "message": "For-in loops over arrays skips holes, returns indices as strings, and may visit the prototype chain or other enumerable properties.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-for-in-array.html",
+  },
+  {
     "code": "eslint(id-length)",
     "filename": "fixtures/typescript/example.ts",
     "labels": [
@@ -1639,6 +1922,53 @@ exports[`config > typescript 1`] = `
     "message": "Identifier name is too short (< 2).",
     "severity": "error",
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/id-length.html",
+  },
+  {
+    "code": "eslint(no-shadow)",
+    "filename": "fixtures/typescript/example.ts",
+    "help": "Consider renaming 'a' to avoid shadowing the variable from the outer scope.",
+    "labels": [
+      {
+        "label": "'a' is declared here",
+        "span": {
+          "column": 12,
+          "length": 1,
+          "line": 4,
+          "offset": 57,
+        },
+      },
+      {
+        "label": "shadowed declaration is here",
+        "span": {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "offset": 6,
+        },
+      },
+    ],
+    "message": "'a' is already declared in the upper scope.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-shadow.html",
+  },
+  {
+    "code": "eslint(no-unused-vars)",
+    "filename": "fixtures/typescript/example.ts",
+    "help": "Consider removing this declaration.",
+    "labels": [
+      {
+        "label": "'a' is declared here",
+        "span": {
+          "column": 12,
+          "length": 1,
+          "line": 4,
+          "offset": 57,
+        },
+      },
+    ],
+    "message": "Variable 'a' is declared but never used. Unused variables should start with a '_'.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-unused-vars.html",
   },
   {
     "code": "eslint(no-console)",
@@ -1678,6 +2008,41 @@ exports[`config > typescript 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-constant-condition.html",
   },
   {
+    "code": "typescript(no-unnecessary-condition)",
+    "filename": "fixtures/typescript/example.ts",
+    "labels": [
+      {
+        "span": {
+          "column": 5,
+          "length": 4,
+          "line": 8,
+          "offset": 99,
+        },
+      },
+    ],
+    "message": "Unnecessary conditional, value is always truthy.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-condition.html",
+  },
+  {
+    "code": "typescript(ban-ts-comment)",
+    "filename": "fixtures/typescript/example.ts",
+    "help": "Replace "@ts-ignore" with "@ts-expect-error".",
+    "labels": [
+      {
+        "span": {
+          "column": 5,
+          "length": 35,
+          "line": 9,
+          "offset": 111,
+        },
+      },
+    ],
+    "message": "Use "@ts-expect-error" instead of @ts-ignore, as "@ts-ignore" will do nothing if the following line is error-free.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/ban-ts-comment.html",
+  },
+  {
     "code": "eslint(no-console)",
     "filename": "fixtures/typescript/example.ts",
     "help": "Delete this console statement.",
@@ -1694,41 +2059,6 @@ exports[`config > typescript 1`] = `
     "message": "Unexpected console statement.",
     "severity": "error",
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-console.html",
-  },
-  {
-    "code": "typescript(no-for-in-array)",
-    "filename": "fixtures/typescript/example.ts",
-    "help": "Use a more robust iteration method such as for-of or array.forEach instead.",
-    "labels": [
-      {
-        "span": {
-          "column": 1,
-          "length": 19,
-          "line": 4,
-          "offset": 46,
-        },
-      },
-    ],
-    "message": "For-in loops over arrays skips holes, returns indices as strings, and may visit the prototype chain or other enumerable properties.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-for-in-array.html",
-  },
-  {
-    "code": "typescript(no-unnecessary-condition)",
-    "filename": "fixtures/typescript/example.ts",
-    "labels": [
-      {
-        "span": {
-          "column": 5,
-          "length": 4,
-          "line": 8,
-          "offset": 99,
-        },
-      },
-    ],
-    "message": "Unnecessary conditional, value is always truthy.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unnecessary-condition.html",
   },
   {
     "code": "eslint(prefer-destructuring)",
@@ -1803,93 +2133,6 @@ exports[`config > typescript 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-explicit-any.html",
   },
   {
-    "code": "unicorn(prefer-top-level-await)",
-    "filename": "fixtures/typescript/unsafe-call.ts",
-    "labels": [
-      {
-        "span": {
-          "column": 1,
-          "length": 31,
-          "line": 10,
-          "offset": 118,
-        },
-      },
-    ],
-    "message": "Prefer top-level await over using a promise chain.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-top-level-await.html",
-  },
-  {
-    "code": "promise(prefer-await-to-then)",
-    "filename": "fixtures/typescript/unsafe-call.ts",
-    "help": "Use \`await\` with \`try\`/\`catch\` instead of promise chaining for more readable and maintainable async code.",
-    "labels": [
-      {
-        "span": {
-          "column": 25,
-          "length": 5,
-          "line": 10,
-          "offset": 142,
-        },
-      },
-    ],
-    "message": "Prefer await to then()/catch()/finally()",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/prefer-await-to-then.html",
-  },
-  {
-    "code": "promise(valid-params)",
-    "filename": "fixtures/typescript/unsafe-call.ts",
-    "labels": [
-      {
-        "span": {
-          "column": 1,
-          "length": 31,
-          "line": 10,
-          "offset": 118,
-        },
-      },
-    ],
-    "message": "\`Promise.catch()\` requires 1 argument, but received 0.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/valid-params.html",
-  },
-  {
-    "code": "promise(prefer-await-to-then)",
-    "filename": "fixtures/typescript/unsafe-call.ts",
-    "help": "Use \`await\` with \`try\`/\`catch\` instead of promise chaining for more readable and maintainable async code.",
-    "labels": [
-      {
-        "span": {
-          "column": 18,
-          "length": 4,
-          "line": 10,
-          "offset": 135,
-        },
-      },
-    ],
-    "message": "Prefer await to then()/catch()/finally()",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/prefer-await-to-then.html",
-  },
-  {
-    "code": "promise(valid-params)",
-    "filename": "fixtures/typescript/unsafe-call.ts",
-    "labels": [
-      {
-        "span": {
-          "column": 1,
-          "length": 23,
-          "line": 10,
-          "offset": 118,
-        },
-      },
-    ],
-    "message": "\`Promise.then()\` requires 1 or 2 arguments, but received 0.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/valid-params.html",
-  },
-  {
     "code": "typescript(no-unsafe-call)",
     "filename": "fixtures/typescript/unsafe-call.ts",
     "labels": [
@@ -1959,6 +2202,40 @@ exports[`config > typescript 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-call.html",
   },
   {
+    "code": "promise(valid-params)",
+    "filename": "fixtures/typescript/unsafe-call.ts",
+    "labels": [
+      {
+        "span": {
+          "column": 1,
+          "length": 31,
+          "line": 10,
+          "offset": 118,
+        },
+      },
+    ],
+    "message": "\`Promise.catch()\` requires 1 argument, but received 0.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/valid-params.html",
+  },
+  {
+    "code": "promise(valid-params)",
+    "filename": "fixtures/typescript/unsafe-call.ts",
+    "labels": [
+      {
+        "span": {
+          "column": 1,
+          "length": 23,
+          "line": 10,
+          "offset": 118,
+        },
+      },
+    ],
+    "message": "\`Promise.then()\` requires 1 or 2 arguments, but received 0.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/valid-params.html",
+  },
+  {
     "code": "typescript(no-unsafe-call)",
     "filename": "fixtures/typescript/unsafe-call.ts",
     "labels": [
@@ -1974,23 +2251,6 @@ exports[`config > typescript 1`] = `
     "message": "Unsafe call of a(n) \`any\` typed value.",
     "severity": "error",
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-call.html",
-  },
-  {
-    "code": "typescript(no-unsafe-member-access)",
-    "filename": "fixtures/typescript/unsafe-call.ts",
-    "labels": [
-      {
-        "span": {
-          "column": 25,
-          "length": 5,
-          "line": 10,
-          "offset": 142,
-        },
-      },
-    ],
-    "message": "Unsafe member access .catch on an \`any\` value.",
-    "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-member-access.html",
   },
   {
     "code": "typescript(no-unsafe-call)",
@@ -2010,6 +2270,58 @@ exports[`config > typescript 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-call.html",
   },
   {
+    "code": "typescript(no-unsafe-call)",
+    "filename": "fixtures/typescript/unsafe-call.ts",
+    "labels": [
+      {
+        "span": {
+          "column": 1,
+          "length": 8,
+          "line": 10,
+          "offset": 118,
+        },
+      },
+    ],
+    "message": "Unsafe call of a(n) \`any\` typed value.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-call.html",
+  },
+  {
+    "code": "unicorn(prefer-top-level-await)",
+    "filename": "fixtures/typescript/unsafe-call.ts",
+    "labels": [
+      {
+        "span": {
+          "column": 1,
+          "length": 31,
+          "line": 10,
+          "offset": 118,
+        },
+      },
+    ],
+    "message": "Prefer top-level await over using a promise chain.",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-top-level-await.html",
+  },
+  {
+    "code": "promise(prefer-await-to-then)",
+    "filename": "fixtures/typescript/unsafe-call.ts",
+    "help": "Use \`await\` with \`try\`/\`catch\` instead of promise chaining for more readable and maintainable async code.",
+    "labels": [
+      {
+        "span": {
+          "column": 18,
+          "length": 4,
+          "line": 10,
+          "offset": 135,
+        },
+      },
+    ],
+    "message": "Prefer await to then()/catch()/finally()",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/prefer-await-to-then.html",
+  },
+  {
     "code": "typescript(no-unsafe-member-access)",
     "filename": "fixtures/typescript/unsafe-call.ts",
     "labels": [
@@ -2027,21 +2339,39 @@ exports[`config > typescript 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-member-access.html",
   },
   {
-    "code": "typescript(no-unsafe-call)",
+    "code": "promise(prefer-await-to-then)",
+    "filename": "fixtures/typescript/unsafe-call.ts",
+    "help": "Use \`await\` with \`try\`/\`catch\` instead of promise chaining for more readable and maintainable async code.",
+    "labels": [
+      {
+        "span": {
+          "column": 25,
+          "length": 5,
+          "line": 10,
+          "offset": 142,
+        },
+      },
+    ],
+    "message": "Prefer await to then()/catch()/finally()",
+    "severity": "error",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/promise/prefer-await-to-then.html",
+  },
+  {
+    "code": "typescript(no-unsafe-member-access)",
     "filename": "fixtures/typescript/unsafe-call.ts",
     "labels": [
       {
         "span": {
-          "column": 1,
-          "length": 8,
+          "column": 25,
+          "length": 5,
           "line": 10,
-          "offset": 118,
+          "offset": 142,
         },
       },
     ],
-    "message": "Unsafe call of a(n) \`any\` typed value.",
+    "message": "Unsafe member access .catch on an \`any\` value.",
     "severity": "error",
-    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-call.html",
+    "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-member-access.html",
   },
 ]
 `;

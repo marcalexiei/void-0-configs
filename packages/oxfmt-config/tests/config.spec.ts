@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import type { OxfmtConfig, OxfmtOverrideConfig, SortImportsConfig } from 'oxfmt';
-import * as oxfmt from 'oxfmt';
+import { format } from 'oxfmt';
 import { describe, expect, it } from 'vitest';
 
 import { defineConfig } from '../src/config.js';
@@ -12,9 +12,9 @@ const fixturesDir = path.join(import.meta.dirname, 'fixtures');
 async function getFmtResultFor(
   exampleName: string,
 ): Promise<{ code: string; outputFilePath: string }> {
-  const content = await readFile(path.join(fixturesDir, `${exampleName}.input.ts`), 'utf-8');
+  const content = await readFile(path.join(fixturesDir, `${exampleName}.input.ts`), 'utf8');
 
-  const fmtResult = await oxfmt.format(
+  const fmtResult = await format(
     path.join(fixturesDir, `${exampleName}.input.ts`),
     content,
     defineConfig(),
@@ -53,9 +53,9 @@ function sortImportsOf(config: OxfmtConfig): SortImportsConfig {
   return sortImports;
 }
 
-describe('defineConfig', () => {
+describe(defineConfig, () => {
   it('returns the preset when called without arguments', () => {
-    expect(defineConfig()).toEqual(defineConfig({}));
+    expect(defineConfig()).toStrictEqual(defineConfig({}));
     expect(defineConfig().printWidth).toBe(100);
   });
 
@@ -70,7 +70,7 @@ describe('defineConfig', () => {
   it('merges sortImports one level deep', () => {
     const config = defineConfig({ sortImports: { newlinesBetween: false } });
 
-    expect(sortImportsOf(config)).toEqual({
+    expect(sortImportsOf(config)).toStrictEqual({
       groups: sortImportsOf(defineConfig()).groups,
       newlinesBetween: false,
     });
@@ -79,11 +79,11 @@ describe('defineConfig', () => {
   it('replaces sortImports groups instead of concatenating them', () => {
     const config = defineConfig({ sortImports: { groups: ['builtin', 'external'] } });
 
-    expect(sortImportsOf(config).groups).toEqual(['builtin', 'external']);
+    expect(sortImportsOf(config).groups).toStrictEqual(['builtin', 'external']);
   });
 
   it('keeps the jsonc override', () => {
-    expect(defineConfig().overrides).toEqual([
+    expect(defineConfig().overrides).toStrictEqual([
       { files: ['**/*.jsonc'], options: { trailingComma: 'none' } },
     ]);
   });
@@ -95,7 +95,7 @@ describe('defineConfig', () => {
     };
     const config = defineConfig({ overrides: [userOverride] });
 
-    expect(config.overrides).toEqual([
+    expect(config.overrides).toStrictEqual([
       { files: ['**/*.jsonc'], options: { trailingComma: 'none' } },
       userOverride,
     ]);
@@ -110,7 +110,9 @@ describe('defineConfig', () => {
       overrides: [{ files: ['**/*.ts'], options: { sortImports: true } }],
     });
 
-    expect(config.overrides?.at(-1)?.options?.sortImports).toEqual(defineConfig().sortImports);
+    expect(config.overrides?.at(-1)?.options?.sortImports).toStrictEqual(
+      defineConfig().sortImports,
+    );
   });
 
   it('merges the sortImports of an override on top of the top level one', () => {
@@ -119,14 +121,16 @@ describe('defineConfig', () => {
       overrides: [{ files: ['**/*.ts'], options: { sortImports: { newlinesBetween: false } } }],
     });
 
-    expect(config.overrides?.at(-1)?.options?.sortImports).toEqual({
+    expect(config.overrides?.at(-1)?.options?.sortImports).toStrictEqual({
       groups: ['builtin', 'external'],
       newlinesBetween: false,
     });
   });
 
   it('keeps the preset when sortImports is true', () => {
-    expect(defineConfig({ sortImports: true }).sortImports).toEqual(defineConfig().sortImports);
+    expect(defineConfig({ sortImports: true }).sortImports).toStrictEqual(
+      defineConfig().sortImports,
+    );
   });
 
   it('does not mutate the preset between calls', () => {

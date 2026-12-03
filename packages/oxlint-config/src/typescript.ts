@@ -1,7 +1,7 @@
 import type { OxlintConfig } from 'oxlint';
 
 const typescriptConfig: OxlintConfig = {
-  plugins: ['typescript'],
+  plugins: ['eslint', 'promise', 'typescript', 'unicorn'],
   rules: {
     // handled by their type-aware typescript counterpart
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-implied-eval.html
@@ -27,6 +27,14 @@ const typescriptConfig: OxlintConfig = {
     // https://oxc.rs/docs/guide/usage/linter/rules/promise/no-return-wrap.html
     'promise/no-return-wrap': 'error',
 
+    // handled by typescript/no-extraneous-class
+    // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-static-only-class.html
+    'unicorn/no-static-only-class': 'off',
+
+    // handled by typescript/no-this-alias
+    // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-this-assignment.html
+    'unicorn/no-this-assignment': 'off',
+
     // handled by typescript/await-thenable
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-unnecessary-await.html
     'unicorn/no-unnecessary-await': 'off',
@@ -34,6 +42,14 @@ const typescriptConfig: OxlintConfig = {
     // conflicts with typescript/promise-function-async and typescript/require-await
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-useless-promise-resolve-reject.html
     'unicorn/no-useless-promise-resolve-reject': 'off',
+
+    // handled by typescript/prefer-find
+    // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-array-find.html
+    'unicorn/prefer-array-find': 'off',
+
+    // handled by typescript/prefer-includes
+    // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-includes.html
+    'unicorn/prefer-includes': 'off',
 
     // handled by typescript/prefer-string-starts-ends-with
     // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-string-starts-ends-with.html
@@ -265,8 +281,9 @@ const typescriptConfig: OxlintConfig = {
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-useless-empty-export.html
     'typescript/no-useless-empty-export': 'error',
 
+    // handled by typescript/no-require-imports
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-var-requires.html
-    'typescript/no-var-requires': 'error',
+    'typescript/no-var-requires': 'off',
 
     // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-wrapper-object-types.html
     'typescript/no-wrapper-object-types': 'error',

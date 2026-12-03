@@ -1,5 +1,64 @@
 # @marcalexiei/oxlint-config
 
+## 1.11.0
+
+### Minor Changes
+
+- [#157](https://github.com/marcalexiei/void-0-configs/pull/157) [`65e6d29`](https://github.com/marcalexiei/void-0-configs/commit/65e6d2964c837ce29a2564d9007df58bc1dd9898) - feat: turn on four vitest padding rules
+  
+  The `vitest` config now sets four padding rules to `error`, all fixed by `oxlint --fix`:
+  `vitest/padding-around-after-each-blocks`, `vitest/padding-around-before-all-blocks`,
+  `vitest/padding-around-before-each-blocks` and `vitest/padding-around-describe-blocks`.
+
+- [#151](https://github.com/marcalexiei/void-0-configs/pull/151) [`ecf6b6a`](https://github.com/marcalexiei/void-0-configs/commit/ecf6b6aa51247d7e019f7789cd66377d85825eab) - feat!: support oxlint >= 1.96 and oxlint-tsgolint >= 7.0.2008
+  
+  The configs now set rules that only oxlint 1.96 knows, and older releases reject the config, so
+  the `oxlint` peer range moves from `>=1.94.0 <2` to `>=1.96.0 <2`. `oxlint-tsgolint` moves from
+  `>=7.0.2007 <8` to `>=7.0.2008 <8`, the minimum oxlint 1.96 accepts: bump both together.
+  
+  The `typescript` config now sets `typescript/no-unsafe-class-instance-assignment` to `error`.
+
+- [#158](https://github.com/marcalexiei/void-0-configs/pull/158) [`b55f2cf`](https://github.com/marcalexiei/void-0-configs/commit/b55f2cffd303a903b58ab307cce97cbedf8feabd) - feat!: move the DOM-only unicorn rules from `base` to `dom`
+  
+  `baseConfig` no longer sets these rules, which only apply to browser code; `domConfig` sets
+  them instead. Add `domConfig` wherever the code uses the DOM to keep them:
+  
+  - `unicorn/no-document-cookie`
+  - `unicorn/prefer-add-event-listener`
+  - `unicorn/prefer-classlist-toggle`
+  - `unicorn/prefer-dom-node-append`
+  - `unicorn/prefer-dom-node-dataset`
+  - `unicorn/prefer-dom-node-remove`
+  - `unicorn/prefer-dom-node-text-content`
+  - `unicorn/prefer-keyboard-event-key`
+  - `unicorn/prefer-query-selector`
+  - `unicorn/require-post-message-target-origin`
+
+### Patch Changes
+
+- [#158](https://github.com/marcalexiei/void-0-configs/pull/158) [`b55f2cf`](https://github.com/marcalexiei/void-0-configs/commit/b55f2cffd303a903b58ab307cce97cbedf8feabd) - fix: stop setting `import/extensions`, which reports nothing without options
+  
+  The README lists it under "Rules left to you".
+
+- [#158](https://github.com/marcalexiei/void-0-configs/pull/158) [`b55f2cf`](https://github.com/marcalexiei/void-0-configs/commit/b55f2cffd303a903b58ab307cce97cbedf8feabd) - docs: fix README recipes
+  
+  - The `node/no-top-level-await` recipe also turns off `unicorn/prefer-top-level-await`, which
+    rejected every alternative to top-level `await`.
+  - The Vitest override also matches `.spec.tsx` and `.test.tsx` files.
+  - The `lint:ci` script adds `--deny-warnings`, so a committed `it.only` fails CI.
+
+- [#158](https://github.com/marcalexiei/void-0-configs/pull/158) [`b55f2cf`](https://github.com/marcalexiei/void-0-configs/commit/b55f2cffd303a903b58ab307cce97cbedf8feabd) - fix: report each problem once when `base` and `typescript` are combined
+  
+  - `typescript` turns off `unicorn/prefer-includes`, `unicorn/prefer-array-find`,
+    `unicorn/no-this-assignment` and `unicorn/no-static-only-class`, which duplicate
+    `typescript/prefer-includes`, `typescript/prefer-find`, `typescript/no-this-alias` and
+    `typescript/no-extraneous-class`, and `typescript/no-var-requires`, which duplicates
+    `typescript/no-require-imports`.
+  - `base` drops `isNaN`, `isFinite` and `Math.pow` from `no-restricted-properties`:
+    `unicorn/prefer-number-properties` and `prefer-exponentiation-operator` already report them.
+
+- [#158](https://github.com/marcalexiei/void-0-configs/pull/158) [`b55f2cf`](https://github.com/marcalexiei/void-0-configs/commit/b55f2cffd303a903b58ab307cce97cbedf8feabd) - fix: turn off `vitest/prefer-todo`, which suggested the `.todo` that `vitest/warn-todo` rejects
+
 ## 1.10.0
 
 ### Minor Changes

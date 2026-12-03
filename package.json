@@ -15,8 +15,6 @@
   "devDependencies": {
     "@changesets/changelog-github": "1.0.1",
     "@changesets/cli": "3.0.3",
-    "@marcalexiei/oxfmt-config": "workspace:*",
-    "@marcalexiei/oxlint-config": "workspace:*",
     "@types/node": "catalog:dev",
     "oxfmt": "catalog:dev",
     "oxlint": "catalog:dev",

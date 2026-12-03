@@ -210,12 +210,6 @@ importers:
       '@changesets/cli':
         specifier: 3.0.3
         version: 3.0.3
-      '@marcalexiei/oxfmt-config':
-        specifier: workspace:*
-        version: link:packages/oxfmt-config
-      '@marcalexiei/oxlint-config':
-        specifier: workspace:*
-        version: link:packages/oxlint-config
       '@types/node':
         specifier: catalog:dev
         version: 26.6.6

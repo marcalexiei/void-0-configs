@@ -1,8 +1,9 @@
-import { baseConfig, disableMaxStatementsConfig } from '@marcalexiei/oxlint-config/base';
-import { nodeConfig } from '@marcalexiei/oxlint-config/node';
-import { typescriptConfig } from '@marcalexiei/oxlint-config/typescript';
-import { vitestConfig } from '@marcalexiei/oxlint-config/vitest';
 import { defineConfig } from 'oxlint';
+
+import { baseConfig, disableMaxStatementsConfig } from './packages/oxlint-config/src/base.ts';
+import { nodeConfig } from './packages/oxlint-config/src/node.ts';
+import { typescriptConfig } from './packages/oxlint-config/src/typescript.ts';
+import { vitestConfig } from './packages/oxlint-config/src/vitest.ts';
 
 export default defineConfig({
   extends: [baseConfig, typescriptConfig, nodeConfig],

@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process';
 import path from 'node:path';
 
-export const CONFIG_DATA: Array<{
+const CONFIG_DATA: Array<{
   name: string;
   plugins: Array<{
     name: string;
@@ -28,7 +28,7 @@ export const CONFIG_DATA: Array<{
         scope: 'import',
         rulePrefix: 'import',
         allowMissing: [],
-        needsOptions: [],
+        needsOptions: ['extensions'],
       },
       {
         name: 'oxc',
@@ -48,7 +48,20 @@ export const CONFIG_DATA: Array<{
         name: 'unicorn',
         scope: 'unicorn',
         rulePrefix: 'unicorn',
-        allowMissing: ['prefer-modern-dom-apis'],
+        // set by the dom config
+        allowMissing: [
+          'no-document-cookie',
+          'prefer-add-event-listener',
+          'prefer-classlist-toggle',
+          'prefer-dom-node-append',
+          'prefer-dom-node-dataset',
+          'prefer-dom-node-remove',
+          'prefer-dom-node-text-content',
+          'prefer-keyboard-event-key',
+          'prefer-modern-dom-apis',
+          'prefer-query-selector',
+          'require-post-message-target-origin',
+        ],
         needsOptions: [],
       },
     ],
@@ -122,7 +135,7 @@ export const CONFIG_DATA: Array<{
 const command = 'pnpm exec oxlint --rules --format=json';
 const output = execSync(command, { encoding: 'utf8', cwd: path.join(import.meta.dirname, '..') });
 
-export const OXLINT_RULES = JSON.parse(output.trim()) as Array<{
+const OXLINT_RULES = JSON.parse(output.trim()) as Array<{
   scope: string;
   value: string;
   category: string;
@@ -130,7 +143,7 @@ export const OXLINT_RULES = JSON.parse(output.trim()) as Array<{
   docs_url: string;
 }>;
 
-export function log(type: 'info' | 'error' | 'success' | (string & {}), ...others: Array<unknown>) {
+function log(type: 'info' | 'error' | 'success' | (string & {}), ...others: Array<unknown>): void {
   let icon: string | undefined;
   switch (type) {
     case 'info':
@@ -150,5 +163,6 @@ export function log(type: 'info' | 'error' | 'success' | (string & {}), ...other
   }
 
   console.log(icon, ...others);
-  return;
 }
+
+export { CONFIG_DATA, log, OXLINT_RULES };

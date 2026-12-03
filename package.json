@@ -6,7 +6,7 @@
     "build": "pnpm -r run build",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "lint": "pnpm -r run lint",
+    "lint": "oxlint --deny-warnings --disable-nested-config && pnpm -r run lint",
     "typecheck": "pnpm -r run typecheck",
     "test": "pnpm -r run test",
     "release": "pnpm run build && changeset publish",
@@ -15,10 +15,17 @@
   "devDependencies": {
     "@changesets/changelog-github": "1.0.1",
     "@changesets/cli": "3.0.3",
+    "@marcalexiei/oxfmt-config": "workspace:*",
+    "@marcalexiei/oxlint-config": "workspace:*",
     "@types/node": "catalog:dev",
     "oxfmt": "catalog:dev",
+    "oxlint": "catalog:dev",
+    "oxlint-tsgolint": "catalog:dev",
     "typescript": "7.0.2",
     "vitest": "5.0.3"
+  },
+  "engines": {
+    "node": ">=24"
   },
   "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975"
 }

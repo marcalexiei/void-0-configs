@@ -2,5 +2,5 @@
   "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
   "words": ["npmx", "oxfmt", "oxlint", "tsgolint"],
   "useGitignore": true,
-  "ignorePaths": ["**/*-lock.yaml", "profile/*.svg"]
+  "ignorePaths": ["**/*-lock.yaml"]
 }

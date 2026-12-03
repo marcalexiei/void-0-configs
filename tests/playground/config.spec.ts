@@ -5,23 +5,17 @@ import { describe, expect, it } from 'vitest';
 interface Diagnostics {
   code: string;
   filename: string;
+  labels?: Array<{ span: { offset: number } }>;
 }
 
-/**
- * File are not returned in a consistent order.
- * Using filename as "id" to sort them out should allow snapshot usage
- */
-function normalizeDiagnostics(asd: Array<Diagnostics>): void {
-  // oxlint-disable-next-line id-length
-  asd.sort((x, y) => {
-    if (x.filename < y.filename) {
-      return -1;
-    }
-    if (x.filename > y.filename) {
-      return 1;
-    }
-    return 0;
-  });
+// oxlint's output order varies between files and releases
+function normalizeDiagnostics(diagnostics: Array<Diagnostics>): void {
+  diagnostics.sort(
+    (one, two) =>
+      one.filename.localeCompare(two.filename) ||
+      (one.labels?.[0]?.span.offset ?? 0) - (two.labels?.[0]?.span.offset ?? 0) ||
+      one.code.localeCompare(two.code),
+  );
 }
 
 async function run(fixturePath: string): Promise<{
@@ -31,7 +25,7 @@ async function run(fixturePath: string): Promise<{
   diagnostics: Array<Diagnostics>;
 }> {
   return new Promise((resolve, reject) => {
-    const proc = spawn('pnpm', ['oxlint', '--format=json', fixturePath]);
+    const proc = spawn('pnpm', ['oxlint', '--type-aware', '--format=json', fixturePath]);
 
     let stdout = '';
     let stderr = '';
@@ -78,6 +72,20 @@ describe('config', () => {
 
     expect(code).toBe(1);
     expect(diagnostics).toMatchSnapshot();
+  });
+
+  it('dom', async () => {
+    const { code, diagnostics } = await run('./fixtures/dom');
+
+    expect(code).toBe(1);
+    expect(diagnostics).toMatchSnapshot();
+  });
+
+  it('max-statements-off', async () => {
+    const { code, diagnostics } = await run('./fixtures/max-statements-off');
+
+    expect(code).toBe(0);
+    expect(diagnostics).toStrictEqual([]);
   });
 
   it('import-no-cycle', async () => {

@@ -9,47 +9,42 @@ import { CONFIG_DATA, log, OXLINT_RULES } from './_utils.ts';
  * pnpm --filter="@marcalexiei/oxlint-config" run rules:write unicorn
  * ```
  */
+function writeRules(pluginScope: string | undefined): boolean {
+  const pluginScopes = new Set(OXLINT_RULES.map((it) => it.scope));
 
-const [, , pluginScope] = process.argv;
-
-const pluginScopes = new Set(OXLINT_RULES.map((it) => it.scope));
-
-if (!pluginScope) {
-  log('error', 'missing plugin scope');
-  process.exit(1);
-}
-
-if (pluginScopes.has(pluginScope) === false) {
-  log(
-    'error',
-    'invalid plugin scope: ',
-    pluginScope,
-    '\n',
-    'allowed values:',
-    Array.from(pluginScopes).join(', '),
-  );
-  process.exit(1);
-}
-
-const configRules = OXLINT_RULES.filter((it) => it.scope === pluginScope);
-
-const plugin = CONFIG_DATA.flatMap((it) => it.plugins).find((it) => it.scope === pluginScope);
-const skippedRules = new Set([...(plugin?.allowMissing ?? []), ...(plugin?.needsOptions ?? [])]);
-const rulePrefix = plugin ? plugin.rulePrefix : pluginScope.replaceAll('_', '-');
-
-const rules: Record<string, string> = {};
-
-for (const rule of configRules) {
-  if (skippedRules.has(rule.value)) {
-    continue;
+  if (!pluginScope) {
+    log('error', 'missing plugin scope');
+    return false;
   }
 
-  const ruleName = rulePrefix ? `${rulePrefix}/${rule.value}` : rule.value;
-  rules[ruleName] = 'error';
+  if (!pluginScopes.has(pluginScope)) {
+    log(
+      'error',
+      'invalid plugin scope: ',
+      pluginScope,
+      '\n',
+      'allowed values:',
+      [...pluginScopes].join(', '),
+    );
+    return false;
+  }
+
+  const plugin = CONFIG_DATA.flatMap((it) => it.plugins).find((it) => it.scope === pluginScope);
+  const skippedRules = new Set([...(plugin?.allowMissing ?? []), ...(plugin?.needsOptions ?? [])]);
+  const rulePrefix = plugin ? plugin.rulePrefix : pluginScope.replaceAll('_', '-');
+
+  const rules = Object.fromEntries(
+    OXLINT_RULES.filter((it) => it.scope === pluginScope && !skippedRules.has(it.value)).map(
+      (it) => [rulePrefix ? `${rulePrefix}/${it.value}` : it.value, 'error'],
+    ),
+  );
+
+  const outputFilePath = path.join(import.meta.dirname, '..', 'generated-rules.json');
+
+  fs.writeFileSync(outputFilePath, JSON.stringify(rules, null, 2));
+
+  log('success', `${pluginScope} rules available in ${outputFilePath}`);
+  return true;
 }
 
-const outputFilePath = path.join(import.meta.dirname, '..', 'generated-rules.json');
-
-fs.writeFileSync(outputFilePath, JSON.stringify(rules, null, 2));
-
-log('success', `${pluginScope} rules available in ${outputFilePath}`);
+process.exitCode = writeRules(process.argv[2]) ? 0 : 1;

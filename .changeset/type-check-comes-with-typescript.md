@@ -2,7 +2,7 @@
 '@marcalexiei/oxlint-config': minor
 ---
 
-feat!: turn on `typeAware` and `typeCheck` from the `typescript` config
+feat: turn on `typeAware` and `typeCheck` from the `typescript` config
 
 `typescriptConfig` now sets `options.typeAware` and `options.typeCheck`, which oxlint merges
 into the config that extends it, so your own config no longer has to set `typeAware`.

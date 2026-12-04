@@ -245,17 +245,19 @@ Add the ones you need to your own `rules`:
 ### Unused disable directives
 
 A rule these configs turn off, or code that no longer breaks one, leaves `oxlint-disable`
-comments that suppress nothing. `reportUnusedDisableDirectives` reports them, but oxlint only
-reads it from the root config, so the configs cannot set it for you:
+comments that suppress nothing. `baseConfig` sets `reportUnusedDisableDirectives` to `error`,
+so they are reported. Lower it in your own config while you clean them up:
 
 ```ts
 export default defineConfig({
   extends: [baseConfig],
   options: {
-    reportUnusedDisableDirectives: 'error',
+    reportUnusedDisableDirectives: 'warn',
   },
 });
 ```
+
+Like the `typescriptConfig` options, oxlint reads it from the root config only.
 
 ## CI
 

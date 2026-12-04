@@ -13,9 +13,6 @@ export default defineConfig<OxlintConfig>({
   env: {
     node: true,
   },
-  options: {
-    reportUnusedDisableDirectives: 'error',
-  },
   // the playground lints itself with its own config
   ignorePatterns: ['tests/playground/**', 'packages/oxfmt-config/tests/fixtures/**'],
   overrides: [

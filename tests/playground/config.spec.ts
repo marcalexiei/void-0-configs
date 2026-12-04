@@ -25,7 +25,7 @@ async function run(fixturePath: string): Promise<{
   diagnostics: Array<Diagnostics>;
 }> {
   return new Promise((resolve, reject) => {
-    const proc = spawn('pnpm', ['oxlint', '--type-aware', '--format=json', fixturePath]);
+    const proc = spawn('pnpm', ['oxlint', '--format=json', fixturePath]);
 
     let stdout = '';
     let stderr = '';
@@ -104,6 +104,13 @@ describe('config', () => {
 
   it('type-aware', async () => {
     const { code, diagnostics } = await run('./fixtures/type-aware');
+
+    expect(code).toBe(1);
+    expect(diagnostics).toMatchSnapshot();
+  });
+
+  it('type-check', async () => {
+    const { code, diagnostics } = await run('./fixtures/type-check');
 
     expect(code).toBe(1);
     expect(diagnostics).toMatchSnapshot();

@@ -2,6 +2,11 @@ import type { OxlintConfig } from 'oxlint';
 
 const typescriptConfig: OxlintConfig = {
   plugins: ['eslint', 'promise', 'typescript', 'unicorn'],
+  // `typeCheck` also reports the compiler's own errors, which `typeAware` alone leaves out
+  options: {
+    typeAware: true,
+    typeCheck: true,
+  },
   rules: {
     // handled by their type-aware typescript counterpart
     // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-implied-eval.html

@@ -3,6 +3,8 @@
   "compilerOptions": {
     "module": "esnext",
     "moduleResolution": "bundler",
-    "types": ["node"]
+    "types": ["node"],
+    // the `tuned-valid` fixture imports a stylesheet, which has no declaration
+    "noUncheckedSideEffectImports": false
   }
 }

@@ -1,5 +1,13 @@
 # @marcalexiei/oxlint-config
 
+## 1.12.1
+
+### Patch Changes
+
+- [#164](https://github.com/marcalexiei/void-0-configs/pull/164) [`868c092`](https://github.com/marcalexiei/void-0-configs/commit/868c092532154642e5c5019a018c6566d9896851) - fix: stop turning on `typeCheck` from the `typescript` config
+  
+  Set `options.typeCheck` to `true` in your own config to keep it.
+
 ## 1.12.0
 
 ### Minor Changes

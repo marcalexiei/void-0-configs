@@ -1,5 +1,19 @@
 # @marcalexiei/oxlint-config
 
+## 1.12.0
+
+### Minor Changes
+
+- [#162](https://github.com/marcalexiei/void-0-configs/pull/162) [`826e8ae`](https://github.com/marcalexiei/void-0-configs/commit/826e8aedf26a919e95c516fcc0c7d039d1dd481e) - feat: turn on `typeAware` and `typeCheck` from the `typescript` config
+  
+  `oxlint` now also reports TypeScript compiler errors. Set `options.typeCheck` to `false` in your
+  own config to opt out.
+
+- [#162](https://github.com/marcalexiei/void-0-configs/pull/162) [`826e8ae`](https://github.com/marcalexiei/void-0-configs/commit/826e8aedf26a919e95c516fcc0c7d039d1dd481e) - feat: report unused disable directives from the `base` config
+  
+  `baseConfig` sets `options.reportUnusedDisableDirectives` to `error`. Lower it in your own
+  config to opt out.
+
 ## 1.11.0
 
 ### Minor Changes

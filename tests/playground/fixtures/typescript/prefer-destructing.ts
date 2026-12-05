@@ -1,4 +1,4 @@
-// oxlint-disable no-unused-vars,prefer-const,init-declarations
+// oxlint-disable no-unused-vars,prefer-const
 {
   const array = [1, 2, 3];
 

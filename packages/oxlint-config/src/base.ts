@@ -2,6 +2,10 @@ import type { OxlintConfig } from 'oxlint';
 
 const baseConfig: OxlintConfig = {
   plugins: ['eslint', 'import', 'oxc', 'promise', 'unicorn'],
+  // a rule turned off here, or code that no longer breaks one, leaves comments that suppress nothing
+  options: {
+    reportUnusedDisableDirectives: 'error',
+  },
 
   rules: {
     //=============================================================================

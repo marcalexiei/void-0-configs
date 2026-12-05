@@ -47,18 +47,34 @@ export default defineConfig({
     node: true,
   },
   extends: [baseConfig, typescriptConfig],
+});
+```
+
+`typescriptConfig` turns on two oxlint options, both of which need `oxlint-tsgolint`:
+
+- `typeAware` runs the rules that need type information. The config turns off the `base` rules
+  that have a type aware counterpart, such as `require-await` or `no-throw-literal`, so without
+  it those checks would not run at all.
+- `typeCheck` also reports the errors of the TypeScript compiler, such as assigning a string to
+  a `number`, so `oxlint` fails on the code `tsc` would reject.
+
+See <https://oxc.rs/docs/guide/usage/linter/type-aware>
+
+To keep type checking in a separate `tsc` run, turn `typeCheck` off in your own config:
+
+```ts
+export default defineConfig({
+  extends: [baseConfig, typescriptConfig],
   options: {
-    typeAware: true,
+    typeCheck: false,
   },
 });
 ```
 
 > ⚠️ NOTE
-> `typescriptConfig` requires the type aware option to be enabled.
-> See <https://oxc.rs/docs/guide/usage/linter/type-aware>
->
-> It turns off the `base` rules that have a type aware counterpart, such as `require-await`
-> or `no-throw-literal`, so without type aware linting those checks do not run at all.
+> oxlint reads these options from the root config only. A config file in a subdirectory that
+> extends `typescriptConfig` does not turn them on: the `oxlint.config.ts` at the root has to
+> extend it too.
 
 ### React
 
@@ -73,9 +89,6 @@ export default defineConfig({
     browser: true,
   },
   extends: [baseConfig, typescriptConfig, reactConfig],
-  options: {
-    typeAware: true,
-  },
 });
 ```
 
@@ -106,9 +119,6 @@ export default defineConfig({
     browser: true,
   },
   extends: [baseConfig, typescriptConfig, reactConfig, reactPerfConfig],
-  options: {
-    typeAware: true,
-  },
 });
 ```
 
@@ -187,9 +197,6 @@ export default defineConfig({
     node: true,
   },
   extends: [baseConfig, typescriptConfig],
-  options: {
-    typeAware: true,
-  },
   overrides: [
     {
       files: ['**/*.{spec,test}.{ts,tsx}'],
@@ -238,17 +245,19 @@ Add the ones you need to your own `rules`:
 ### Unused disable directives
 
 A rule these configs turn off, or code that no longer breaks one, leaves `oxlint-disable`
-comments that suppress nothing. `reportUnusedDisableDirectives` reports them, but oxlint only
-reads it from the root config, so the configs cannot set it for you:
+comments that suppress nothing. `baseConfig` sets `reportUnusedDisableDirectives` to `error`,
+so they are reported. Lower it in your own config while you clean them up:
 
 ```ts
 export default defineConfig({
   extends: [baseConfig],
   options: {
-    reportUnusedDisableDirectives: 'error',
+    reportUnusedDisableDirectives: 'warn',
   },
 });
 ```
+
+Like the `typescriptConfig` options, oxlint reads it from the root config only.
 
 ## CI
 

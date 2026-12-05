@@ -1,4 +1,5 @@
 import { defineConfig } from 'oxlint';
+import type { OxlintConfig } from 'oxlint';
 
 // the source, not the build, so linting works before anything is built
 import { baseConfig, disableMaxStatementsConfig } from './packages/oxlint-config/src/base.ts';
@@ -6,14 +7,11 @@ import { nodeConfig } from './packages/oxlint-config/src/node.ts';
 import { typescriptConfig } from './packages/oxlint-config/src/typescript.ts';
 import { vitestConfig } from './packages/oxlint-config/src/vitest.ts';
 
-export default defineConfig({
+// the spread configs carry types oxlint does not export, which a declaration cannot name
+export default defineConfig<OxlintConfig>({
   extends: [baseConfig, typescriptConfig, nodeConfig],
   env: {
     node: true,
-  },
-  options: {
-    reportUnusedDisableDirectives: 'error',
-    typeAware: true,
   },
   // the playground lints itself with its own config
   ignorePatterns: ['tests/playground/**', 'packages/oxfmt-config/tests/fixtures/**'],

@@ -6,8 +6,10 @@ import { reactPerfConfig } from '@marcalexiei/oxlint-config/react-perf';
 import { typescriptConfig } from '@marcalexiei/oxlint-config/typescript';
 import { vitestConfig } from '@marcalexiei/oxlint-config/vitest';
 import { defineConfig } from 'oxlint';
+import type { OxlintConfig } from 'oxlint';
 
-export default defineConfig({
+// the spread configs carry types oxlint does not export, which a declaration cannot name
+export default defineConfig<OxlintConfig>({
   extends: [baseConfig, typescriptConfig],
   globals: {
     console: 'readonly',

@@ -102,6 +102,22 @@ exports[`config > async-await 1`] = `
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/await-thenable.html",
   },
   {
+    "code": "typescript(TS1320)",
+    "filename": "fixtures/async-await/await-thenable.ts",
+    "labels": [
+      {
+        "span": {
+          "column": 1,
+          "length": 19,
+          "line": 6,
+          "offset": 70,
+        },
+      },
+    ],
+    "message": "Type of 'await' operand must either be a valid promise or must not contain a callable 'then' member.",
+    "severity": "error",
+  },
+  {
     "code": "typescript(await-thenable)",
     "filename": "fixtures/async-await/await-thenable.ts",
     "help": "Remove \`await\` if the value is synchronous, or change the expression to return a Promise or Thenable before awaiting it.",
@@ -564,6 +580,22 @@ exports[`config > import-type 1`] = `
     "note": "Using \`import type\` for type-only imports helps with tree-shaking, makes it clear that these imports don't affect runtime code, and can improve build performance by allowing bundlers to eliminate unused type imports.",
     "severity": "error",
     "url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/consistent-type-imports.html",
+  },
+  {
+    "code": "typescript(TS1484)",
+    "filename": "fixtures/import-type/index.ts",
+    "labels": [
+      {
+        "span": {
+          "column": 10,
+          "length": 3,
+          "line": 4,
+          "offset": 203,
+        },
+      },
+    ],
+    "message": "'API' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.",
+    "severity": "error",
   },
 ]
 `;
@@ -1778,6 +1810,27 @@ exports[`config > type-aware 1`] = `
 ]
 `;
 
+exports[`config > type-check 1`] = `
+[
+  {
+    "code": "typescript(TS2322)",
+    "filename": "fixtures/type-check/index.ts",
+    "labels": [
+      {
+        "span": {
+          "column": 14,
+          "length": 5,
+          "line": 2,
+          "offset": 86,
+        },
+      },
+    ],
+    "message": "Type 'string' is not assignable to type 'number'.",
+    "severity": "error",
+  },
+]
+`;
+
 exports[`config > typescript 1`] = `
 [
   {
@@ -2070,7 +2123,7 @@ exports[`config > typescript 1`] = `
           "column": 28,
           "length": 8,
           "line": 6,
-          "offset": 148,
+          "offset": 130,
         },
       },
     ],
@@ -2088,7 +2141,7 @@ exports[`config > typescript 1`] = `
           "column": 3,
           "length": 19,
           "line": 10,
-          "offset": 223,
+          "offset": 205,
         },
       },
     ],
@@ -2106,7 +2159,7 @@ exports[`config > typescript 1`] = `
           "column": 3,
           "length": 15,
           "line": 23,
-          "offset": 418,
+          "offset": 400,
         },
       },
     ],

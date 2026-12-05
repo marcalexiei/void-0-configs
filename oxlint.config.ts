@@ -13,6 +13,9 @@ export default defineConfig<OxlintConfig>({
   env: {
     node: true,
   },
+  options: {
+    typeCheck: true,
+  },
   // the playground lints itself with its own config
   ignorePatterns: ['tests/playground/**', 'packages/oxfmt-config/tests/fixtures/**'],
   overrides: [

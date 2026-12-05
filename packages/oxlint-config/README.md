@@ -50,31 +50,29 @@ export default defineConfig({
 });
 ```
 
-`typescriptConfig` turns on two oxlint options, both of which need `oxlint-tsgolint`:
-
-- `typeAware` runs the rules that need type information. The config turns off the `base` rules
-  that have a type aware counterpart, such as `require-await` or `no-throw-literal`, so without
-  it those checks would not run at all.
-- `typeCheck` also reports the errors of the TypeScript compiler, such as assigning a string to
-  a `number`, so `oxlint` fails on the code `tsc` would reject.
+`typescriptConfig` turns on `typeAware`, which runs the rules that need type information and
+needs `oxlint-tsgolint`. The config turns off the `base` rules that have a type aware
+counterpart, such as `require-await` or `no-throw-literal`, so without it those checks would
+not run at all.
 
 See <https://oxc.rs/docs/guide/usage/linter/type-aware>
 
-To keep type checking in a separate `tsc` run, turn `typeCheck` off in your own config:
+`typeCheck` is left to you. It also reports the errors of the TypeScript compiler, such as
+assigning a string to a `number`, so `oxlint` fails on the code `tsc` would reject:
 
 ```ts
 export default defineConfig({
   extends: [baseConfig, typescriptConfig],
   options: {
-    typeCheck: false,
+    typeCheck: true,
   },
 });
 ```
 
 > ⚠️ NOTE
 > oxlint reads these options from the root config only. A config file in a subdirectory that
-> extends `typescriptConfig` does not turn them on: the `oxlint.config.ts` at the root has to
-> extend it too.
+> extends `typescriptConfig` does not turn `typeAware` on: the `oxlint.config.ts` at the root
+> has to extend it too.
 
 ### React
 

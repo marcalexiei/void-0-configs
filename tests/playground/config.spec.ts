@@ -109,13 +109,6 @@ describe('config', () => {
     expect(diagnostics).toMatchSnapshot();
   });
 
-  it('type-check', async () => {
-    const { code, diagnostics } = await run('./fixtures/type-check');
-
-    expect(code).toBe(1);
-    expect(diagnostics).toMatchSnapshot();
-  });
-
   it('node', async () => {
     const { code, diagnostics } = await run('./fixtures/node');
 

@@ -2,10 +2,9 @@ import type { OxlintConfig } from 'oxlint';
 
 const typescriptConfig: OxlintConfig = {
   plugins: ['eslint', 'promise', 'typescript', 'unicorn'],
-  // `typeCheck` also reports the compiler's own errors, which `typeAware` alone leaves out
+  // the type-aware rules below report nothing without it
   options: {
     typeAware: true,
-    typeCheck: true,
   },
   rules: {
     // handled by their type-aware typescript counterpart
